@@ -2,7 +2,6 @@ use std::cmp::Ordering;
 use std::str::FromStr;
 
 use clap::ValueEnum;
-use hyprrust::data::{Monitor, Workspace, WorkspaceBrief};
 
 /// Represents the direction argument when invoked from the command line.
 #[derive(Debug, Clone, ValueEnum)]
@@ -25,8 +24,7 @@ impl FromStr for Direction {
     }
 }
 
-/// Wraps the `hyprrust::Monitor` type, which describes a physical monitor
-/// reported by Hyprland.
+/// Describes a physical monitor reported by Hyprland.
 ///
 /// Each monitor has a unique name and ID. Only one monitor is marked 'focused'
 /// at any time.
@@ -71,22 +69,7 @@ impl OwnedMonitor {
     }
 }
 
-impl From<&Monitor> for OwnedMonitor {
-    fn from(m: &Monitor) -> Self {
-        Self {
-            name: m.name.clone(),
-            id: m.id,
-            focused: m.focused,
-            active_workspace: OwnedWorkspace {
-                id: m.active_workspace.id,
-                monitor_name: m.name.clone(),
-            },
-        }
-    }
-}
-
-/// Wraps the `hyprrust::Workspace` type, which describes a workspace reported
-/// by Hyprland.
+/// Describes a workspace reported by Hyprland.
 ///
 /// Each workspace has a unique ID and is associated with exactly one monitor.
 /// This type is returned by `HyprlandClient::get_workspaces()`.
@@ -111,24 +94,6 @@ impl OwnedWorkspace {
 
     pub const fn visible(&self) -> bool {
         self.id > 0
-    }
-}
-
-impl From<&Workspace> for OwnedWorkspace {
-    fn from(w: &Workspace) -> Self {
-        Self {
-            id: w.id,
-            monitor_name: w.monitor.clone(),
-        }
-    }
-}
-
-impl From<&WorkspaceBrief> for OwnedWorkspace {
-    fn from(w: &WorkspaceBrief) -> Self {
-        Self {
-            id: w.id,
-            monitor_name: String::new(),
-        }
     }
 }
 
