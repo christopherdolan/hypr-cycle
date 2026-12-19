@@ -26,14 +26,13 @@ impl HyprCycle {
     }
 
     /// This function builds a version of the service backed by a real
-    /// `HyprlandConnection`. It's just for convenience to keep `main()` clean.
+    /// Hyprland IPC connection. It's just for convenience to keep `main()` clean.
     /// # Errors
     ///
     /// Will return 'Err' if connection cannot be made (such as if the user is not running
     /// Hyprland).
     pub fn real() -> Result<Self> {
-        let conn = hyprrust::HyprlandConnection::current().map_err(anyhow::Error::new)?;
-        let client = crate::connection::RealHyprlandClient::new(conn);
+        let client = crate::connection::RealHyprlandClient::new()?;
         Ok(Self::new(Box::new(client)))
     }
 
