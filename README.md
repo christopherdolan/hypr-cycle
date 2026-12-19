@@ -23,6 +23,18 @@ It talks to Hyprland's IPC socket directly, so no extra runtime dependencies are
 
 ## Installation
 
+### Prebuilt binaries (GitHub Releases)
+
+Grab the latest release for your architecture from the [releases page](https://github.com/christopherdolan/hypr-cycle/releases):
+
+```bash
+# x86_64
+curl -L -o hypr-cycle https://github.com/christopherdolan/hypr-cycle/releases/latest/download/hypr-cycle
+sudo install -Dm755 hypr-cycle /usr/local/bin/hypr-cycle
+```
+
+A `sha256sums.txt` asset is published alongside the binaries for verification.
+
 ### Cargo
 
 If you've got the [Rust tools](https://rust-lang.org/tools/install/) installed, this is probably the easiest way to get it.
